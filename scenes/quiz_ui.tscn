@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3 uid="uid://7dmf6in82pk7"]
+
+[ext_resource type="Script" uid="uid://dufefcq3j552e" path="res://scripts/quiz_ui.gd" id="1_501xa"]
+
+[node name="QuizUI" type="CanvasLayer"]
+script = ExtResource("1_501xa")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = -116.0
+offset_right = 256.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="timer_label" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "15"
+horizontal_alignment = 1
+
+[node name="question_label" type="Label" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Pregunta aquí"
+autowrap_mode = 2
+
+[node name="btn_a" type="Button" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "A) opción"
+
+[node name="btn_b" type="Button" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "B) opción"
+
+[node name="btn_c" type="Button" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "C) opción"
+
+[node name="btn_d" type="Button" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "D) opción"
+
+[node name="feedback_label" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/btn_a" to="." method="_on_btn_a_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/btn_b" to="." method="_on_btn_b_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/btn_c" to="." method="_on_btn_c_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/btn_d" to="." method="_on_btn_d_pressed"]
