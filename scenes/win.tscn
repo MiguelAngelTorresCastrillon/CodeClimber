@@ -1,38 +1,61 @@
-[gd_scene load_steps=2 format=3 uid="uid://du8tv70k8a3mo"]
+[gd_scene format=3 uid="uid://du8tv70k8a3mo"]
 
 [ext_resource type="Script" uid="uid://cle6tfi554nhd" path="res://scripts/win.gd" id="1_r4oei"]
+[ext_resource type="Texture2D" uid="uid://b1xt5ucciyj3y" path="res://Assets/2 Background/Background.png" id="2_iiocm"]
+[ext_resource type="FontFile" uid="uid://borqk2npmxm8q" path="res://Assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="3_yxbqr"]
 
-[node name="Win" type="CanvasLayer"]
+[node name="Win" type="CanvasLayer" unique_id=367880687]
 script = ExtResource("1_r4oei")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1652856999]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.101960786, 0.101960786, 0.18039216, 0.8)
+texture = ExtResource("2_iiocm")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1428016095]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_yxbqr")
+theme_override_font_sizes/font_size = 14
 text = "🏆 ¡Escapaste de la Torre del Código!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
+[node name="Button" type="Button" parent="." unique_id=1317128762]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 1.0
-offset_top = 31.0
-offset_right = 1.0
-offset_bottom = 31.0
+offset_left = -61.0
+offset_top = -123.0
+offset_right = 63.0
+offset_bottom = -92.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_yxbqr")
 text = "Jugar de nuevo	"
 
+[node name="ExitButton" type="Button" parent="." unique_id=1689563396]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -78.0
+offset_right = 113.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_yxbqr")
+text = "Salir al menu"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

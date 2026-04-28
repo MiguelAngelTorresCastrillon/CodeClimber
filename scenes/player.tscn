@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://ca324j1dgcltj" path="res://scripts/player.gd" id="1_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://bhffwh8w8efhd" path="res://Assets/player/male_hero-idle.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://dnfc43oal753s" path="res://Assets/player/male_hero-jump.png" id="3_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://dmo2qcu7lx44y" path="res://Assets/Goose/Idle.png" id="3_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://cglefmgyiiiyp" path="res://Assets/player/male_hero-run.png" id="4_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://c5q38dchrqlik" path="res://Assets/Goose/Jump.png" id="4_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://cdwu4xdd8tyj1" path="res://Assets/Goose/Run.png" id="5_d2wvv"]
 [ext_resource type="AudioStream" uid="uid://du6wpo5vn4k4p" path="res://Assets/sounds/lumora_studios-pixel-jump-319167.mp3" id="6_tuyoq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dw050"]
@@ -22,6 +25,46 @@ region = Rect2(1408, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
 atlas = ExtResource("1_hqtel")
 region = Rect2(2816, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("3_ur7pv")
+region = Rect2(0, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("3_ur7pv")
+region = Rect2(64, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("4_y4r1p")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("4_y4r1p")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("4_y4r1p")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("4_y4r1p")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("5_d2wvv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("5_d2wvv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("5_d2wvv")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
+atlas = ExtResource("5_d2wvv")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
 atlas = ExtResource("2_sweqy")
@@ -137,6 +180,51 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": true,
+"name": &"goose_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}],
+"loop": false,
+"name": &"goose_jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4ail")
+}],
+"loop": true,
+"name": &"goose_run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ivps1")
 }, {
 "duration": 1.0,
@@ -232,7 +320,7 @@ shape = SubResource("CapsuleShape2D_dw050")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1780660459]
 position = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_ek41f")
-animation = &"idle"
+animation = &"goose_idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2017916362]
 limit_left = -64

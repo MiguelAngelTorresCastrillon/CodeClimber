@@ -4,7 +4,7 @@ extends CanvasLayer
 @onready var credits_panel = $CreditsPanel
 
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/test_scene.tscn")
+	get_tree().change_scene_to_file("res://scenes/character_select.tscn")
 
 func _on_how_to_play_button_pressed() -> void:
 	how_to_play_panel.visible = true

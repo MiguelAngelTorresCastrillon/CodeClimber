@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cka7sj5uc58sj"]
+
+[ext_resource type="Script" uid="uid://do3py784ceoqc" path="res://scripts/character_select.gd" id="1_uxcyu"]
+[ext_resource type="Texture2D" uid="uid://b1xt5ucciyj3y" path="res://Assets/2 Background/Background.png" id="2_fa52j"]
+[ext_resource type="FontFile" uid="uid://borqk2npmxm8q" path="res://Assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="3_5wdeo"]
+[ext_resource type="Texture2D" uid="uid://cra32xu5tqrom" path="res://Assets/player/male_hero-design.png" id="4_w1hxv"]
+[ext_resource type="Texture2D" uid="uid://dmo2qcu7lx44y" path="res://Assets/Goose/Idle.png" id="5_fa52j"]
+
+[node name="CharacterSelect" type="CanvasLayer" unique_id=1280517585]
+script = ExtResource("1_uxcyu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=412428259]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fa52j")
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="." unique_id=1130104249]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -69.0
+offset_top = 18.0
+offset_right = 69.0
+offset_bottom = 41.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_5wdeo")
+text = "Elige tu personaje"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=528864387]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=643513036]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=366646670]
+layout_mode = 2
+texture = ExtResource("4_w1hxv")
+stretch_mode = 6
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1065793946]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5wdeo")
+text = "Héroe"
+horizontal_alignment = 1
+
+[node name="SelectHero" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=159477789]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5wdeo")
+theme_override_font_sizes/font_size = 10
+text = "Seleccionar"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1395328897]
+layout_mode = 2
+alignment = 2
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2" unique_id=1306823663]
+layout_mode = 2
+texture = ExtResource("5_fa52j")
+stretch_mode = 6
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1197313231]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5wdeo")
+text = "Ganso"
+horizontal_alignment = 1
+
+[node name="SelectHeroBlue" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=995591207]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5wdeo")
+theme_override_font_sizes/font_size = 10
+text = "Seleccionar"
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/SelectHero" to="." method="_on_select_hero_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer2/SelectHeroBlue" to="." method="_on_select_hero_blue_pressed"]
