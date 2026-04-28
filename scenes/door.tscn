@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://co2tem4ehlw6f"]
+[gd_scene format=3 uid="uid://co2tem4ehlw6f"]
 
 [ext_resource type="Script" uid="uid://c0l526etn802d" path="res://scripts/door.gd" id="1_uvdjg"]
 [ext_resource type="Texture2D" uid="uid://clms7iydb3w7w" path="res://Assets/3 Objects/Boxes/1.png" id="2_uvdjg"]
@@ -6,17 +6,17 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_83dcw"]
 radius = 17.0
 
-[node name="Door" type="Node2D"]
+[node name="Door" type="Node2D" unique_id=1835011174]
 script = ExtResource("1_uvdjg")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1658835266]
 position = Vector2(-5.9604645e-08, 0)
 scale = Vector2(0.92745537, 0.9319197)
 texture = ExtResource("2_uvdjg")
 
-[node name="ProximityTrigger" type="Area2D" parent="."]
+[node name="ProximityTrigger" type="Area2D" parent="." unique_id=1133295377]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityTrigger"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityTrigger" unique_id=649068384]
 shape = SubResource("CircleShape2D_83dcw")
 
 [connection signal="body_entered" from="ProximityTrigger" to="." method="_on_proximity_trigger_body_entered"]

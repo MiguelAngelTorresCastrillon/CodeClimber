@@ -5,13 +5,19 @@ const JUMP_VELOCITY = -420.0
 const GRAVITY = 900.0
 
 @onready var sprite = $AnimatedSprite2D
+@onready var jump_sound = $JumpSound
 
 func _physics_process(delta: float) -> void:
+	if QuizManager.ui != null and QuizManager.ui.visible:
+		velocity.x = 0
+		return
+
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		jump_sound.play()
 
 	var direction = Input.get_axis("move_left", "move_right")
 	velocity.x = direction * SPEED

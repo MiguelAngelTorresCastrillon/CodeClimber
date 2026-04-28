@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://hsmsb2odlhhr"]
+
+[ext_resource type="Script" uid="uid://doxegkulbc4dv" path="res://main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://b1xt5ucciyj3y" path="res://Assets/2 Background/Background.png" id="2_bqqt6"]
+[ext_resource type="FontFile" uid="uid://borqk2npmxm8q" path="res://Assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="3_bqqt6"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1479565769]
+script = ExtResource("1_ekxnf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1357867651]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bqqt6")
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="." unique_id=1560366042]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -114.0
+offset_right = 54.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+theme_override_font_sizes/font_size = 32
+text = "Code Climber"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=956579150]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1851850476]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "▶ Jugar"
+
+[node name="HowToPlayButton" type="Button" parent="VBoxContainer" unique_id=2113857628]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "❓ Cómo Jugar"
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer" unique_id=1651464191]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "⭐ Créditos"
+
+[node name="HowToPlayPanel" type="PanelContainer" parent="." unique_id=1114979590]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -71.0
+offset_right = 79.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HowToPlayPanel" unique_id=35567942]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HowToPlayPanel/VBoxContainer" unique_id=1929436552]
+layout_mode = 2
+text = "🎮 Escala la torre respondiendo
+preguntas de Python.
+
+⏱ Tienes 15 segundos por pregunta.
+
+🔥 La lava sube sin parar.
+¡Responde rápido o morirás!
+
+✅ Responde bien = el muro se abre."
+autowrap_mode = 2
+
+[node name="CloseHowTo" type="Button" parent="HowToPlayPanel/VBoxContainer" unique_id=1584119518]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "Cerrar"
+
+[node name="CreditsPanel" type="PanelContainer" parent="." unique_id=2032986383]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -72.0
+offset_right = 72.0
+offset_bottom = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CreditsPanel" unique_id=508992131]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CreditsPanel/VBoxContainer2" unique_id=312269381]
+layout_mode = 2
+text = "⭐ Créditos
+
+Desarrollo: Miguel Ángel Torres - Victor Manuel Reyes
+Assets: Swamp Tileset - itch.io
+Personaje: Male Hero Free
+Música: Pixabay
+Sonidos: Freesound
+
+Proyecto académico - 2025"
+autowrap_mode = 2
+
+[node name="CloseCredits" type="Button" parent="CreditsPanel/VBoxContainer2" unique_id=348636430]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "Cerrar"
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="HowToPlayPanel/VBoxContainer/CloseHowTo" to="." method="_on_close_how_to_pressed"]
+[connection signal="pressed" from="CreditsPanel/VBoxContainer2/CloseCredits" to="." method="_on_close_credits_pressed"]
