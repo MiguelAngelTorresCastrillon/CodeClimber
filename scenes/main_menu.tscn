@@ -81,15 +81,19 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="HowToPlayPanel/VBoxContainer" unique_id=1929436552]
 layout_mode = 2
-text = "🎮 Escala la torre respondiendo
+theme_override_fonts/font = ExtResource("3_bqqt6")
+theme_override_font_sizes/font_size = 10
+text = "Escala la torre respondiendo
 preguntas de Python.
 
-⏱ Tienes 15 segundos por pregunta.
+Tienes 15 segundos por pregunta.
 
-🔥 La lava sube sin parar.
+La lava sube sin parar.
 ¡Responde rápido o morirás!
 
-✅ Responde bien = el muro se abre."
+Responde bien = el muro se abre."
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="CloseHowTo" type="Button" parent="HowToPlayPanel/VBoxContainer" unique_id=1584119518]
@@ -104,10 +108,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -73.0
-offset_top = -72.0
-offset_right = 72.0
-offset_bottom = 71.0
+offset_left = -47.0
+offset_top = -159.0
+offset_right = 57.0
+offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -116,15 +120,39 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CreditsPanel/VBoxContainer2" unique_id=312269381]
 layout_mode = 2
-text = "⭐ Créditos
+theme_override_fonts/font = ExtResource("3_bqqt6")
+theme_override_font_sizes/font_size = 4
+text = "⭐ CRÉDITOS
 
-Desarrollo: Miguel Ángel Torres - Victor Manuel Reyes
-Assets: Swamp Tileset - itch.io
-Personaje: Male Hero Free
-Música: Pixabay
-Sonidos: Freesound
+🎮 Desarrollo
+Miguel Angel Torres Castrillon
+Victor Manuel Reyes Torres
+Proyecto académico - 2025
 
-Proyecto académico - 2025"
+🎨 Assets Visuales
+Swamp Tileset - itch.io (Free Swamp Game Tileset Pixel Art)
+Male Hero Free - Ozzbit Games (itch.io)
+Goose Character - itch.io
+Dimensional Portal - itch.io
+
+🎵 Música
+SwitchWithMe Theme - Autor original
+
+🔊 Efectos de Sonido
+Pixel Jump - Lumora Studios (Pixabay)
+Wind Magic - Yodguard (Pixabay)
+Game Over - Alphix (Pixabay)
+
+🛠 Herramientas
+Motor: Godot 4
+Lenguaje: GDScript
+Fuente: Press Start 2P - Google Fonts
+
+🙏 Agradecimientos
+A los creadores de assets gratuitos
+que hacen posible el desarrollo indie."
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="CloseCredits" type="Button" parent="CreditsPanel/VBoxContainer2" unique_id=348636430]

@@ -15,8 +15,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="CodeClimber"
-run/main_scene="uid://bpaj3kia6dy4j"
-config/features=PackedStringArray("4.5", "GL Compatibility")
+run/main_scene="uid://hsmsb2odlhhr"
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]

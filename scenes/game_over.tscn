@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://do0oeexkqssgu"]
 
 [ext_resource type="Script" uid="uid://cdn8hphcrg2a3" path="res://scripts/game_over.gd" id="1_xeevv"]
+[ext_resource type="Texture2D" uid="uid://b1xt5ucciyj3y" path="res://Assets/2 Background/Background.png" id="2_racf3"]
 [ext_resource type="FontFile" uid="uid://borqk2npmxm8q" path="res://Assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="2_tbwuq"]
 [ext_resource type="AudioStream" uid="uid://wgdvbekk54df" path="res://Assets/sounds/alphix-game-over-417465.mp3" id="2_wqhvx"]
 
 [node name="GameOver" type="CanvasLayer" unique_id=1049374357]
 script = ExtResource("1_xeevv")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=81130089]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.8)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=928942002]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_racf3")
 
 [node name="Label" type="Label" parent="." unique_id=1833719135]
 anchors_preset = 15

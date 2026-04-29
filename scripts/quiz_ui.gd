@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+@onready var flash_overlay = $FlashOverlay
 @onready var question_label = $PanelContainer/VBoxContainer/question_label
 @onready var feedback_label = $PanelContainer/VBoxContainer/feedback_label
 @onready var timer_label = $PanelContainer/VBoxContainer/timer_label
@@ -33,11 +34,28 @@ func _process(delta: float) -> void:
 
 func show_feedback(msg: String) -> void:
 	feedback_label.text = msg
+	_flash()
+
+func _flash() -> void:
+	var tween = create_tween()
+	tween.tween_property(flash_overlay, "color", Color(1, 0, 0, 0.5), 0.1)
+	tween.tween_property(flash_overlay, "color", Color(1, 0, 0, 0.0), 0.3)
 
 func stop_timer() -> void:
 	counting = false
 
-func _on_btn_a_pressed(): QuizManager.submit_answer(0)
-func _on_btn_b_pressed(): QuizManager.submit_answer(1)
-func _on_btn_c_pressed(): QuizManager.submit_answer(2)
-func _on_btn_d_pressed(): QuizManager.submit_answer(3)
+func _on_btn_a_pressed():
+	GameManager.play_click()
+	QuizManager.submit_answer(0)
+
+func _on_btn_b_pressed():
+	GameManager.play_click()
+	QuizManager.submit_answer(1)
+
+func _on_btn_c_pressed():
+	GameManager.play_click()
+	QuizManager.submit_answer(2)
+
+func _on_btn_d_pressed():
+	GameManager.play_click()
+	QuizManager.submit_answer(3)

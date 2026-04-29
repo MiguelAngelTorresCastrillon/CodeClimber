@@ -31,10 +31,4 @@ const BANK = [
 		"correct": 3,
 		"topic": "Bucles"
 	},
-	{
-		"text": "¿Qué palabra clave se usa para definir una función en Python?",
-		"options": ["function", "fun", "define", "def"],
-		"correct": 3,
-		"topic": "Funciones"
-	},
 ]

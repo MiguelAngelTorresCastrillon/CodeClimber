@@ -1,16 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://bpaj3kia6dy4j"]
+[gd_scene format=3 uid="uid://bpaj3kia6dy4j"]
 
-[ext_resource type="PackedScene" uid="uid://bhbnnrdijpc87" path="res://scenes/player.tscn" id="2_nd71p"]
+[ext_resource type="Script" uid="uid://35uofy5ef6kl" path="res://scripts/test_scene.gd" id="1_nd71p"]
 [ext_resource type="PackedScene" uid="uid://bukli4vcj1wa5" path="res://scenes/lava.tscn" id="3_7ddre"]
 [ext_resource type="PackedScene" uid="uid://b8qqnxfkfsyrc" path="res://scenes/world.tscn" id="3_nd71p"]
 
-[node name="TestScene" type="Node2D"]
+[node name="Scene" type="Node2D" unique_id=187898567]
+script = ExtResource("1_nd71p")
 
-[node name="Player" parent="." instance=ExtResource("2_nd71p")]
-position = Vector2(26, 108)
-
-[node name="World" parent="." instance=ExtResource("3_nd71p")]
+[node name="World" parent="." unique_id=616978372 instance=ExtResource("3_nd71p")]
 position = Vector2(288, 36)
 
-[node name="Lava" parent="." instance=ExtResource("3_7ddre")]
+[node name="Lava" parent="." unique_id=1683929746 instance=ExtResource("3_7ddre")]
 position = Vector2(-9, 274)

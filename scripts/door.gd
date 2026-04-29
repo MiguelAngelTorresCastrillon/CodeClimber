@@ -9,7 +9,7 @@ var is_open: bool = false
 func _ready() -> void:
 	add_child(audio)
 	audio.stream = load("res://Assets/sounds/yodguard-wind-magic-2-378627.mp3")
-	audio.volume_db = -15.0
+	audio.volume_db = -10.0
 
 func open_door() -> void:
 	is_open = true

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b1xt5ucciyj3y" path="res://Assets/2 Background/Background.png" id="2_fa52j"]
 [ext_resource type="FontFile" uid="uid://borqk2npmxm8q" path="res://Assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="3_5wdeo"]
 [ext_resource type="Texture2D" uid="uid://cra32xu5tqrom" path="res://Assets/player/male_hero-design.png" id="4_w1hxv"]
-[ext_resource type="Texture2D" uid="uid://dmo2qcu7lx44y" path="res://Assets/Goose/Idle.png" id="5_fa52j"]
+[ext_resource type="Texture2D" uid="uid://cbuh4kioux8ih" path="res://Assets/Goose/Idle design.PNG" id="5_fa52j"]
 
 [node name="CharacterSelect" type="CanvasLayer" unique_id=1280517585]
 script = ExtResource("1_uxcyu")
@@ -71,7 +71,7 @@ alignment = 2
 [node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2" unique_id=1306823663]
 layout_mode = 2
 texture = ExtResource("5_fa52j")
-stretch_mode = 6
+stretch_mode = 3
 
 [node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1197313231]
 layout_mode = 2

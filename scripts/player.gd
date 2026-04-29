@@ -7,18 +7,6 @@ const GRAVITY = 900.0
 @onready var sprite = $AnimatedSprite2D
 @onready var jump_sound = $JumpSound
 
-var anim_idle: String = "idle"
-var anim_run: String = "run"
-var anim_jump: String = "jump"
-
-func _ready() -> void:
-	if GameManager.selected_character == "hero_blue":
-		$AnimatedSprite2D.modulate = Color(0, 0.5, 1)
-	elif GameManager.selected_character == "goose":
-		anim_idle = "goose_idle"
-		anim_run = "goose_run"
-		anim_jump = "goose_jump"
-
 func _physics_process(delta: float) -> void:
 	if QuizManager.ui != null and QuizManager.ui.visible:
 		velocity.x = 0
@@ -39,12 +27,12 @@ func _physics_process(delta: float) -> void:
 
 func _update_animation(direction: float) -> void:
 	if not is_on_floor():
-		sprite.play(anim_jump)
+		sprite.play("jump")
 	elif direction != 0:
-		sprite.play(anim_run)
+		sprite.play("run")
 		sprite.flip_h = direction < 0
 	else:
-		sprite.play(anim_idle)
+		sprite.play("idle")
 
 func die() -> void:
 	sprite.play("death")
