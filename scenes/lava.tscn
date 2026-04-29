@@ -1,22 +1,42 @@
-[gd_scene load_steps=3 format=3 uid="uid://bukli4vcj1wa5"]
+[gd_scene load_steps=8 format=3 uid="uid://bukli4vcj1wa5"]
 
 [ext_resource type="Script" uid="uid://c7gouw57dbaxs" path="res://scripts/lava.gd" id="1_a5s42"]
+[ext_resource type="Texture2D" uid="uid://b4l4v5krpov1r" path="res://Assets/1 Tiles/lava_tile3.png" id="2_dw3wf"]
+[ext_resource type="Texture2D" uid="uid://bhf4j6w1ase2n" path="res://Assets/1 Tiles/lava_tile2.png" id="3_snnrc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lkrqy"]
-size = Vector2(599, 82)
+size = Vector2(767, 46)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snnrc"]
+texture = ExtResource("2_dw3wf")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -11.8539505, 32, -11.8539505, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f10td"]
+texture = ExtResource("3_snnrc")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_f10td"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_snnrc")
+sources/1 = SubResource("TileSetAtlasSource_f10td")
 
 [node name="Lava" type="Node2D"]
 script = ExtResource("1_a5s42")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 600.0
-offset_bottom = 80.0
-color = Color(1, 0.27058825, 0, 1)
-
 [node name="KillZone" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" groups=["lava"]]
-position = Vector2(298.5, 39)
+position = Vector2(319.5, 40)
 shape = SubResource("RectangleShape2D_lkrqy")
+
+[node name="LavaTiles" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_f10td")
+format = 2
+layer_0/tile_data = PackedInt32Array(65535, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 131071, 1, 0, 196607, 1, 0, 262143, 1, 0, 327679, 1, 0, 393215, 1, 0, 327680, 1, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 327689, 1, 0, 327690, 1, 0, 262154, 1, 0, 196618, 1, 0, 131082, 1, 0, 65546, 1, 0, 65545, 1, 0, 65544, 1, 0, 65543, 1, 0, 65542, 1, 0, 65541, 1, 0, 65540, 1, 0, 65539, 1, 0, 65538, 1, 0, 65537, 1, 0, 65536, 1, 0, 131072, 1, 0, 196608, 1, 0, 262144, 1, 0, 262145, 1, 0, 196609, 1, 0, 131073, 1, 0, 196610, 1, 0, 262146, 1, 0, 262147, 1, 0, 196611, 1, 0, 131075, 1, 0, 131074, 1, 0, 196612, 1, 0, 262148, 1, 0, 262149, 1, 0, 196613, 1, 0, 131077, 1, 0, 131078, 1, 0, 131079, 1, 0, 131080, 1, 0, 131081, 1, 0, 196617, 1, 0, 262153, 1, 0, 262152, 1, 0, 196616, 1, 0, 196615, 1, 0, 262151, 1, 0, 262150, 1, 0, 196614, 1, 0, 131076, 1, 0)
 
 [connection signal="body_entered" from="KillZone" to="." method="_on_kill_zone_body_entered"]
